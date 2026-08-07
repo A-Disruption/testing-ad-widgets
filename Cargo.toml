@@ -1,0 +1,16 @@
+[package]
+name = "testing-ad-widgets"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Every path dependency below pins this same rev. A floating `branch` here would
+# be a *different* cargo source even at the same commit, which duplicates
+# iced_core and breaks Element/Theme type unity across the three crates.
+iced = { git = "https://github.com/iced-rs/iced", rev = "4cad51ba61e3d76a7e696ad5923d675a20994e34", features = ["tokio", "advanced", "svg", "debug"] }
+
+# `m3_theme` is not part of `all`; it is what turns on `widgets::m3`.
+widgets = { path = "C:/Rust Projects/widgets", features = ["all", "m3_theme"] }
+iced-native-frame = { path = "C:/Rust Projects/iced-window-decorations" }
+material_theme = { path = "C:/Rust Projects/material_theme", features = ["svg"] }
+advanced-table = { path = "C:/Rust Projects/advanced-table" }

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -R \"C:/Rust Projects/testing-ad-widgets/src\" 2>/dev/null; echo \"---\"; ls \"C:/Rust Projects/\")",
+      "Bash(ls ~/.cargo/git/checkouts/ 2>/dev/null | head; echo \"---\"; find ~/.cargo/git/checkouts -maxdepth 2 -name \"core\" -path \"*iced*\" 2>/dev/null | head)",
+      "PowerShell(cargo build 2>&1)",
+      "PowerShell(cargo build --message-format short 2>&1 | Select-String -Pattern \"error|^src\" | Select-Object -First 60; \"EXIT=$LASTEXITCODE\")",
+      "PowerShell($p = Start-Process -FilePath \"target\\\\debug\\\\testing-ad-widgets.exe\" -PassThru -RedirectStandardError \"$env:TEMP\\\\tad-err.txt\" -RedirectStandardOutput \"$env:TEMP\\\\tad-out.txt\"; Start-Sleep -Seconds 6; if \\($p.HasExited\\) { \"EXITED early with code $\\($p.ExitCode\\)\" } else { \"RUNNING \\(pid $\\($p.Id\\)\\)\"; Stop-Process -Id $p.Id -Force }; \"--- stderr ---\"; Get-Content \"$env:TEMP\\\\tad-err.txt\" -ErrorAction SilentlyContinue)",
+      "Bash(mkdir -p src/m3 src/pages)",
+      "Bash(git mv *)",
+      "Bash(mv src/m3_menu.rs src/m3/menu.rs)",
+      "Bash(python -c ' *)",
+      "Bash(python -)",
+      "PowerShell($p = Start-Process -FilePath \"target\\\\debug\\\\testing-ad-widgets.exe\" -PassThru -RedirectStandardError \"$env:TEMP\\\\tad-err.txt\" -RedirectStandardOutput \"$env:TEMP\\\\tad-out.txt\"; Start-Sleep -Seconds 8; if \\($p.HasExited\\) { \"EXITED early, code $\\($p.ExitCode\\)\" } else { \"RUNNING \\(pid $\\($p.Id\\)\\)\"; Stop-Process -Id $p.Id -Force }; \"--- stderr ---\"; Get-Content \"$env:TEMP\\\\tad-err.txt\" -ErrorAction SilentlyContinue | Select-Object -First 30)",
+      "Bash(awk -F: '$2>2690')",
+      "PowerShell(cargo test --manifest-path \"C:\\\\Rust Projects\\\\widgets\\\\Cargo.toml\" --features all --lib --message-format short 2>&1 | Select-String -Pattern \"^src\" | Group-Object { \\($_ -split ':'\\)[0] } | Select-Object Name, Count)",
+      "PowerShell(cd \"C:\\\\Rust Projects\\\\widgets\"; git stash push -- src/menu.rs src/anchor.rs 2>&1 | Select-Object -First 3; cargo test --lib --features all --message-format short 2>&1 | Select-String -Pattern \"^src\" | Group-Object { \\($_ -split ':'\\)[0] } | Select-Object Name, Count; git stash pop 2>&1 | Select-Object -First 3)"
+    ]
+  }
+}
