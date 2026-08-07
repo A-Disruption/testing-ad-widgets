@@ -10,7 +10,7 @@ edition = "2024"
 iced = { git = "https://github.com/iced-rs/iced", rev = "4cad51ba61e3d76a7e696ad5923d675a20994e34", features = ["tokio", "advanced", "svg", "debug"] }
 
 # `m3_theme` is not part of `all`; it is what turns on `widgets::m3`.
-widgets = { path = "C:/Rust Projects/widgets", features = ["all", "m3_theme"] }
-iced-native-frame = { path = "C:/Rust Projects/iced-window-decorations" }
-material_theme = { path = "C:/Rust Projects/material_theme", features = ["svg"] }
-advanced-table = { path = "C:/Rust Projects/advanced-table" }
+widgets = { git = "https://github.com/A-Disruption/widgets" , features = ["all", "m3_theme"] }
+iced-native-frame = { git = "https://github.com/A-Disruption/iced-window-decorations" }
+material_theme = { git = "https://github.com/A-Disruption/material_theme", features = ["svg"] }
+advanced-table = { git = "https://github.com/A-Disruption/advanced-table" }

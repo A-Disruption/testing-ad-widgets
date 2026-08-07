@@ -27,6 +27,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 [[package]]
 name = "advanced-table"
 version = "0.1.0"
+source = "git+https://github.com/A-Disruption/advanced-table#e156368af44ed81d4015fe1ae9bdebec8e09ce2c"
 dependencies = [
  "iced",
 ]
@@ -1205,6 +1206,7 @@ dependencies = [
 [[package]]
 name = "iced-native-frame"
 version = "0.1.0"
+source = "git+https://github.com/A-Disruption/iced-window-decorations#e6cf5cebe00ca9f0a10ac4747505c4d2d82048d1"
 dependencies = [
  "iced",
  "windows-sys 0.61.2",
@@ -1634,6 +1636,7 @@ dependencies = [
 [[package]]
 name = "material_theme"
 version = "0.1.0"
+source = "git+https://github.com/A-Disruption/material_theme#a5756f6af37431f84c6f812aa87592fd7b3d2640"
 dependencies = [
  "iced",
  "material-colors",
@@ -3665,6 +3668,7 @@ dependencies = [
 [[package]]
 name = "widgets"
 version = "0.1.0"
+source = "git+https://github.com/A-Disruption/widgets#97a702e25108124add5855a958087584eb537a9a"
 dependencies = [
  "chrono",
  "iced",
