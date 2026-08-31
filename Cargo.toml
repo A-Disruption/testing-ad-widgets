@@ -4,13 +4,23 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-# Every path dependency below pins this same rev. A floating `branch` here would
-# be a *different* cargo source even at the same commit, which duplicates
-# iced_core and breaks Element/Theme type unity across the three crates.
-iced = { git = "https://github.com/iced-rs/iced", rev = "4cad51ba61e3d76a7e696ad5923d675a20994e34", features = ["tokio", "advanced", "svg", "debug"] }
+iced = { version = "0.15.0-dev", features = ["tokio", "advanced", "svg", "debug"] }
 
 # `m3_theme` is not part of `all`; it is what turns on `widgets::m3`.
 widgets = { git = "https://github.com/A-Disruption/widgets" , features = ["all", "m3_theme"] }
 iced-native-frame = { git = "https://github.com/A-Disruption/iced-window-decorations" }
 material_theme = { git = "https://github.com/A-Disruption/material_theme", features = ["svg"] }
 advanced-table = { git = "https://github.com/A-Disruption/advanced-table" }
+
+# This is the block that decides which iced the whole graph is built against.
+# Every crate above asks for `iced 0.15.0-dev` by version rather than by git
+# url, so all four of them — and this binary — resolve through here to one
+# checkout, which is what keeps `Element` and `Theme` one type across them.
+# Aim it at another branch, a fork, or a local checkout to move all of them at
+# once; none of them has to be republished for that.
+#
+# Cargo only honours `[patch]` in the manifest of the workspace being built, so
+# the copies of this block in those four crates are for their own builds. This
+# one is the one in effect here.
+[patch.crates-io]
+iced = { git = "https://github.com/iced-rs/iced.git", branch = "master" }
