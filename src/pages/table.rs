@@ -11,6 +11,7 @@
 
 use std::collections::BTreeSet;
 
+use iced::Widget;
 use iced::widget::{button, checkbox, column, container, pick_list, row, text};
 use iced::{Color, Element, Fill, Renderer, Right, Task, Theme};
 
@@ -326,7 +327,7 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 
     fn table(&self) -> Element<'_, Message> {
@@ -354,9 +355,9 @@ impl State {
         let mut table = DataTable::new(headers)
             .rows(&self.records, move |record, column| {
                 match cell_order[column] {
-                    0 => text(record.id).into(),
-                    1 => text(record.first).into(),
-                    2 => text(record.last).into(),
+                    0 => text(record.id).boxed(),
+                    1 => text(record.first).boxed(),
+                    2 => text(record.last).boxed(),
                     3 => money(record.q3_revenue),
                     4 => money(record.q3_cost),
                     5 => money(record.q4_revenue),
@@ -366,7 +367,7 @@ impl State {
                     _ => button(text("Open").size(12))
                         .padding([2, 8])
                         .on_press(Message::Open(record.id))
-                        .into(),
+                        .boxed(),
                 }
             })
             .selection(
@@ -389,7 +390,7 @@ impl State {
             })
             .vertical_scroll(Policy::Auto)
             .horizontal_scroll(Policy::Auto)
-            .spacing(1.0)
+            .spacing(1.0_f32)
             .min_row_height(30.0)
             .height(Fill)
             .style(move |theme| {
@@ -453,7 +454,7 @@ impl State {
             );
         }
 
-        table.into()
+        table.boxed()
     }
 
     /// One leaf header, by **logical** column. Reordering never changes these;
@@ -669,7 +670,7 @@ impl State {
 }
 
 fn money(value: u32) -> Element<'static, Message> {
-    text(format!("${value}")).font(iced::Font::MONOSPACE).into()
+    text(format!("${value}")).font(iced::Font::MONOSPACE).boxed()
 }
 
 fn toggle(
@@ -681,7 +682,7 @@ fn toggle(
         .label(label)
         .on_toggle(on_toggle)
         .style(m3_checkbox::primary)
-        .into()
+        .boxed()
 }
 
 /// `.sticky()` is a builder, so toggling it needs a conditional rather than a

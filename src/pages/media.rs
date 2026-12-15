@@ -3,6 +3,7 @@
 //! The SVG here is the app's own icon, which is also what the native frame
 //! draws in the title bar — so restyling it here restyles that too.
 
+use iced::Widget;
 use iced::widget::{column, svg};
 use iced::Element;
 
@@ -39,7 +40,7 @@ pub fn view() -> Element<'static, Message> {
         ),
     ]
     .spacing(16)
-    .into()
+    .boxed()
 }
 
 fn icon(
@@ -50,5 +51,5 @@ fn icon(
         .width(size)
         .height(size)
         .style(style)
-        .into()
+        .boxed()
 }

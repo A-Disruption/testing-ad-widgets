@@ -1,5 +1,6 @@
 //! `pane_grid` — a splittable, draggable, resizable layout.
 
+use iced::Widget;
 use iced::widget::pane_grid::{self, Axis, DragEvent, ResizeEvent};
 use iced::widget::{button, column, container, row, space, text};
 use iced::{Center, Element, Fill, Task};
@@ -91,7 +92,7 @@ impl State {
                         if can_close {
                             control("×", Message::Close(pane))
                         } else {
-                            space().width(0).into()
+                            space().width(0).boxed()
                         },
                     ]
                     .spacing(4)
@@ -126,7 +127,7 @@ impl State {
             container(grid).height(360).width(Fill),
         )]
         .spacing(16)
-        .into()
+        .boxed()
     }
 }
 
@@ -135,5 +136,5 @@ fn control<'a>(label: &'a str, message: Message) -> Element<'a, Message> {
         .padding([2, 6])
         .style(m3_button::text)
         .on_press(message)
-        .into()
+        .boxed()
 }

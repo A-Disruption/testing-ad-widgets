@@ -1,5 +1,6 @@
 //! `text_input` and `text_editor`.
 
+use iced::Widget;
 use iced::widget::{column, text_editor, text_input};
 use iced::{Element, Fill, Task};
 
@@ -118,6 +119,6 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 }

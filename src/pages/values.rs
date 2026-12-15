@@ -1,5 +1,6 @@
 //! `slider`, `vertical_slider`, and `progress_bar`.
 
+use iced::Widget;
 use iced::widget::{column, progress_bar, row, slider, text, vertical_slider};
 use iced::{Center, Element, Fill, Task};
 
@@ -105,6 +106,6 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 }

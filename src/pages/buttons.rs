@@ -1,5 +1,6 @@
 //! `iced::widget::button`, wearing the five Material 3 styles.
 
+use iced::Widget;
 use iced::widget::{button, column, text};
 use iced::{Element, Task};
 
@@ -74,7 +75,7 @@ impl State {
             section("Result", "What the buttons above reported.", text(pressed)),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 }
 
@@ -85,12 +86,12 @@ fn m3_button<'a>(
     button(text(label))
         .style(style)
         .on_press(Message::Pressed(label))
-        .into()
+        .boxed()
 }
 
 fn disabled<'a>(
     label: &'static str,
     style: impl Fn(&iced::Theme, button::Status) -> button::Style + 'a,
 ) -> Element<'a, Message> {
-    button(text(label)).style(style).into()
+    button(text(label)).style(style).boxed()
 }

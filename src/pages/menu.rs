@@ -1,5 +1,6 @@
 //! `widgets::menu`.
 
+use iced::Widget;
 use iced::widget::{column, container, row, space, text};
 use iced::time::Duration;
 use iced::{Center, Element, Fill, Task};
@@ -129,7 +130,7 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 
     fn file_menu(&self) -> Menu<'_, Message> {
@@ -197,7 +198,7 @@ impl State {
     }
 
     fn view_menu_element(&self) -> Element<'_, Message> {
-        self.view_menu().into()
+        self.view_menu().boxed()
     }
 
     /// The same rows with the checkmark in the trailing gutter instead.
@@ -213,16 +214,16 @@ impl State {
         )
         .check_side(CheckSide::Trailing)
         .style(m3::menu::material)
-        .into()
+        .boxed()
     }
 }
 
 /// A strip for the examples to open into, so a panel has somewhere to go that
 /// is not straight over the next section.
-fn bar<'a>(content: impl Into<Element<'a, Message>>) -> Element<'a, Message> {
+fn bar<'a>(content: impl Widget<Message> + 'a) -> Element<'a, Message> {
     container(
         column![
-            container(content.into()).width(Fill),
+            container(content.boxed()).width(Fill),
             space().height(160),
         ]
         .width(Fill),
@@ -230,7 +231,7 @@ fn bar<'a>(content: impl Into<Element<'a, Message>>) -> Element<'a, Message> {
     .padding(8)
     .width(Fill)
     .style(m3_container::filled_card)
-    .into()
+    .boxed()
 }
 
 /// A row whose trailing shortcut is pushed right by a fluid space.
@@ -258,7 +259,7 @@ fn icon_menu<'a>() -> Element<'a, Message> {
         ],
     )
     .style(m3::menu::material)
-    .into()
+    .boxed()
 }
 
 fn placed<'a>(label: &'a str, side: Side, align: Align) -> Element<'a, Message> {
@@ -275,7 +276,7 @@ fn placed<'a>(label: &'a str, side: Side, align: Align) -> Element<'a, Message> 
     .align(align)
     .min_width(200.0)
     .style(m3::menu::material)
-    .into()
+    .boxed()
 }
 
 fn deep_menu<'a>() -> Element<'a, Message> {
@@ -305,7 +306,7 @@ fn deep_menu<'a>() -> Element<'a, Message> {
         ],
     )
     .style(m3::menu::material)
-    .into()
+    .boxed()
 }
 
 fn motion_menu<'a>(label: &'a str, motion: Motion) -> Element<'a, Message> {
@@ -319,7 +320,7 @@ fn motion_menu<'a>(label: &'a str, motion: Motion) -> Element<'a, Message> {
     .motion(motion)
     .min_width(160.0)
     .style(m3::menu::material)
-    .into()
+    .boxed()
 }
 
 fn no_motion_menu<'a>() -> Element<'a, Message> {
@@ -333,5 +334,5 @@ fn no_motion_menu<'a>() -> Element<'a, Message> {
     .no_animation()
     .min_width(160.0)
     .style(m3::menu::material)
-    .into()
+    .boxed()
 }

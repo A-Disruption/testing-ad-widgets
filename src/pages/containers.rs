@@ -1,5 +1,6 @@
 //! `container`, `scrollable`, `rule`, `space`, and `tooltip`.
 
+use iced::Widget;
 use iced::widget::{column, container, row, rule, scrollable, space, text, tooltip};
 use iced::{Element, Fill, Task};
 
@@ -78,12 +79,12 @@ impl State {
                 container(
                     scrollable(
                         column((1..=24).map(|line| {
-                            text(format!("line {line} — scroll to see the rest")).into()
+                            text(format!("line {line} — scroll to see the rest")).boxed()
                         }))
                         .spacing(6)
                         .padding(12),
                     )
-                    .on_scroll(Message::Scrolled)
+                    .on_scroll(|scroll| Message::Scrolled(scroll.viewport))
                     .style(m3_scrollable::default)
                     .height(160),
                 )
@@ -102,7 +103,7 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 }
 
@@ -114,7 +115,7 @@ fn card<'a>(
         .padding(20)
         .width(120)
         .style(style)
-        .into()
+        .boxed()
 }
 
 fn hint<'a>(
@@ -127,8 +128,8 @@ fn hint<'a>(
         container(text(message).size(13))
             .padding([6, 10])
             .style(m3_container::elevated_card),
-        position,
     )
+    .position(position)
     .gap(6)
-    .into()
+    .boxed()
 }

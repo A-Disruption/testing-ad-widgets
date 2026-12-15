@@ -14,6 +14,7 @@ mod m3;
 mod pages;
 mod ui;
 
+use iced::Widget;
 use iced::widget::{button, column, container, row, scrollable, space, svg, text};
 use iced::{Alignment, Element, Fill, Subscription, Task, Theme, window};
 
@@ -85,7 +86,7 @@ fn main() -> iced::Result {
         // Several widgets draw their glyphs — the menu's checkmark and chevron,
         // the cog in the title bar — from Lucide, so it has to be registered
         // once at startup.
-        .font(widgets::lucide::FONT_BYTES)
+        .fonts([widgets::lucide::FONT_BYTES])
         .run()
 }
 
@@ -285,7 +286,7 @@ impl App {
                     }),
                 body,
             ]
-            .into();
+            .boxed();
         }
 
         let icon: Element<'_, Message> = svg(svg::Handle::from_path(concat!(
@@ -297,7 +298,7 @@ impl App {
         .style(|theme: &Theme, _status| svg::Style {
             color: Some(scheme_for(theme).primary),
         })
-        .into();
+        .boxed();
 
         self.frame.view(
             window_id,
@@ -310,7 +311,7 @@ impl App {
     }
 
     fn body(&self) -> Element<'_, Message> {
-        row![self.sidebar(), self.content()].into()
+        row![self.sidebar(), self.content()].boxed()
     }
 
     /// The page list, grouped by the crate each widget comes from.
@@ -324,7 +325,8 @@ impl App {
                     .style(|theme: &Theme| container::Style {
                         text_color: Some(scheme_for(theme).on_surface_variant),
                         ..container::Style::default()
-                    }),
+                    })
+                    .boxed(),
             );
 
             for page in *section {
@@ -335,7 +337,8 @@ impl App {
                         .width(Fill)
                         .padding([7, 10])
                         .style(move |theme: &Theme, status| nav_style(theme, status, is_current))
-                        .on_press(Message::Navigate(*page)),
+                        .on_press(Message::Navigate(*page))
+                        .boxed(),
                 );
             }
         }
@@ -347,7 +350,7 @@ impl App {
                 background: Some(scheme_for(theme).surface_container_low.into()),
                 ..container::Style::default()
             })
-            .into()
+            .boxed()
     }
 
     /// The heading, blurb, and the current page's own content.
@@ -358,6 +361,7 @@ impl App {
                 .size(14)
                 .style(|theme: &Theme| text::Style {
                     color: Some(scheme_for(theme).on_surface_variant),
+                    selection: None,
                 }),
         ]
         .spacing(4);
@@ -371,7 +375,7 @@ impl App {
                 .width(Fill),
         )
         .height(Fill)
-        .into()
+        .boxed()
     }
 
     /// The application-owned strip between the window title and the caption
@@ -389,7 +393,7 @@ impl App {
         ]
         .spacing(4)
         .align_y(Alignment::Center)
-        .into()
+        .boxed()
     }
 
     /// The cog at the right of the title bar.
@@ -421,7 +425,7 @@ impl App {
             .align(Align::End)
             .min_width(180.0)
             .style(m3::menu::material)
-            .into()
+            .boxed()
     }
 
     fn seed_items(&self) -> Vec<Item<'_, Message>> {

@@ -1,5 +1,6 @@
 //! `widgets::popover`.
 
+use iced::Widget;
 use iced::widget::{button, column, container, row, space, text};
 use iced::{Element, Fill, Task};
 
@@ -99,7 +100,7 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 
     fn click_popover(
@@ -123,23 +124,23 @@ impl State {
         .gap(8.0)
         .max_width(280.0)
         .dismiss_on_outside_press(id != "sticky")
-        .into()
+        .boxed()
     }
 }
 
-fn bar<'a>(content: impl Into<Element<'a, Message>>) -> Element<'a, Message> {
-    container(column![container(content.into()).width(Fill), space().height(180)])
+fn bar<'a>(content: impl Widget<Message> + 'a) -> Element<'a, Message> {
+    container(column![container(content.boxed()).width(Fill), space().height(180)])
         .padding(8)
         .width(Fill)
         .style(m3_container::filled_card)
-        .into()
+        .boxed()
 }
 
 fn chip(label: &str) -> Element<'_, Message> {
     container(text(label).size(13))
         .padding([6, 12])
         .style(m3_container::outlined_card)
-        .into()
+        .boxed()
 }
 
 fn panel(body: &str, message: Message) -> Element<'_, Message> {
@@ -150,5 +151,5 @@ fn panel(body: &str, message: Message) -> Element<'_, Message> {
             .on_press(message),
     ]
     .spacing(10)
-    .into()
+    .boxed()
 }

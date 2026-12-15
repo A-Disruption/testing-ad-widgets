@@ -3,6 +3,7 @@
 //! Like the date picker, the widget draws nothing in place: it is an overlay
 //! anchor that has to stay in the tree every frame.
 
+use iced::Widget;
 use iced::widget::{button, column, container, row, text};
 use iced::{Color, Element, Task};
 
@@ -110,9 +111,9 @@ impl State {
             .swatches(swatches())
             .on_change(Message::Changed)
             .on_close(|| Message::Close)
-            .into();
+            .boxed();
 
-        column![picker, models, pages, anchor].spacing(16).into()
+        column![picker, models, pages, anchor].spacing(16).boxed()
     }
 }
 
@@ -127,7 +128,7 @@ fn chip(label: &'static str, selected: bool, message: Message) -> Element<'stati
             }
         })
         .on_press(message)
-        .into()
+        .boxed()
 }
 
 fn model_label(model: ColorModel) -> &'static str {

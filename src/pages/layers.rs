@@ -1,5 +1,6 @@
 //! `widgets::layer` — dialogs, sheets, modal windows, and bare layers.
 
+use iced::Widget;
 use iced::widget::{button, column, container, row, text};
 use iced::{Element, Fill, Task};
 
@@ -91,12 +92,12 @@ impl State {
 
         // Every layer reports a zero size, so it can sit at the end of a column
         // without shifting the page above it.
-        column![page, self.surface()].into()
+        column![page, self.surface()].boxed()
     }
 
     fn surface(&self) -> Element<'_, Message> {
         match self.open {
-            None => iced::widget::space().width(0).height(0).into(),
+            None => iced::widget::space().width(0).height(0).boxed(),
 
             Some(Open::Dialog) => dialog(confirm_body(
                 "Discard changes?",
@@ -105,7 +106,7 @@ impl State {
             .open(true)
             .max_width(360.0)
             .on_dismiss(Message::Dismiss)
-            .into(),
+            .boxed(),
 
             Some(Open::Modal) => modal(
                 column![
@@ -125,19 +126,19 @@ impl State {
             .min_width(420.0)
             .min_height(240.0)
             .on_dismiss(Message::Dismiss)
-            .into(),
+            .boxed(),
 
             Some(Open::SheetLeft) => sheet(sheet_body(), Anchor::Left)
                 .open(true)
                 .min_width(280.0)
                 .on_dismiss(Message::Dismiss)
-                .into(),
+                .boxed(),
 
             Some(Open::SheetBottom) => sheet(sheet_body(), Anchor::Bottom)
                 .open(true)
                 .min_height(200.0)
                 .on_dismiss(Message::Dismiss)
-                .into(),
+                .boxed(),
 
             Some(Open::Corner) => layer(
                 column![
@@ -151,7 +152,7 @@ impl State {
             .anchor(Anchor::BottomRight)
             .margin(24.0)
             .on_dismiss(Message::Dismiss)
-            .into(),
+            .boxed(),
         }
     }
 }
@@ -160,14 +161,14 @@ fn open_button(label: &str, what: Open) -> Element<'_, Message> {
     button(text(label))
         .style(m3_button::tonal)
         .on_press(Message::Show(what))
-        .into()
+        .boxed()
 }
 
 fn close_button(label: &str) -> Element<'_, Message> {
     button(text(label))
         .style(m3_button::text)
         .on_press(Message::Dismiss)
-        .into()
+        .boxed()
 }
 
 fn confirm_body<'a>(title: &'a str, body: &'a str) -> Element<'a, Message> {
@@ -184,7 +185,7 @@ fn confirm_body<'a>(title: &'a str, body: &'a str) -> Element<'a, Message> {
         .spacing(8),
     ]
     .spacing(16)
-    .into()
+    .boxed()
 }
 
 fn sheet_body<'a>() -> Element<'a, Message> {
@@ -201,5 +202,5 @@ fn sheet_body<'a>() -> Element<'a, Message> {
         .spacing(12),
     )
     .padding(24)
-    .into()
+    .boxed()
 }

@@ -1,5 +1,6 @@
 //! `widgets::collapsible` and `collapsible_group!`.
 
+use iced::Widget;
 use iced::widget::{column, text};
 use iced::{Element, Task};
 
@@ -95,13 +96,13 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 }
 
 fn body<'a>(lines: &'a [&'a str]) -> Element<'a, Message> {
-    column(lines.iter().map(|line| text(*line).size(13).into()))
+    column(lines.iter().map(|line| text(*line).size(13).boxed()))
         .spacing(6)
         .padding(15)
-        .into()
+        .boxed()
 }

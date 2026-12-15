@@ -1,5 +1,6 @@
 //! `widgets::toast`.
 
+use iced::Widget;
 use iced::time::Duration;
 use iced::widget::{button, column, row, space, text};
 use iced::{Center, Element, Fill, Task};
@@ -106,7 +107,7 @@ impl State {
 
         // The toast host reports a zero size, so it can sit at the end of the
         // column without moving anything above it.
-        column![page, self.toasts()].into()
+        column![page, self.toasts()].boxed()
     }
 
     fn toasts(&self) -> Element<'_, Message> {
@@ -140,7 +141,7 @@ impl State {
             })
             .collect();
 
-        toasts(items).anchor(self.corner).into()
+        toasts(items).anchor(self.corner).boxed()
     }
 }
 
@@ -158,7 +159,7 @@ fn spawn(label: &str, variant: Variant, timeout: u64) -> Element<'_, Message> {
     button(text(label))
         .style(m3_button::tonal)
         .on_press(Message::Spawn(variant, timeout))
-        .into()
+        .boxed()
 }
 
 fn corner<'a>(state: &State, label: &'a str, anchor: Anchor) -> Element<'a, Message> {
@@ -171,5 +172,5 @@ fn corner<'a>(state: &State, label: &'a str, anchor: Anchor) -> Element<'a, Mess
             m3_button::outlined
         })
         .on_press(Message::Corner(anchor))
-        .into()
+        .boxed()
 }

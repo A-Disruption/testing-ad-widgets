@@ -1,5 +1,6 @@
 //! `checkbox`, `radio`, and `toggler` — the three boolean controls.
 
+use iced::Widget;
 use iced::widget::{checkbox, column, radio, row, toggler};
 use iced::{Element, Task};
 
@@ -119,6 +120,6 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 }

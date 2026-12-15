@@ -1,5 +1,6 @@
 //! `pick_list` and `combo_box` — one of many, by list or by search.
 
+use iced::Widget;
 use iced::widget::{column, combo_box, pick_list};
 use iced::{Element, Task};
 
@@ -107,6 +108,6 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 }

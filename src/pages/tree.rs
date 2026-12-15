@@ -2,11 +2,12 @@
 
 use std::collections::HashSet;
 
+use iced::Widget;
 use iced::widget::{column, container, text};
 use iced::{Element, Task, Theme};
 
 use widgets::lucide::{self, Icon};
-use widgets::tree::{DropInfo, DropPosition, StyleFn, branch, tree_handle};
+use widgets::tree::{DropInfo, DropPosition, StyleFn, branch, tree};
 
 use material_theme::container as m3_container;
 
@@ -70,7 +71,7 @@ impl State {
                  branch onto another to reorder it — the widget runs the \
                  gesture and reports where it landed.",
                 container(
-                    tree_handle(vec![
+                    tree(vec![
                         branch(text("Fruit"))
                             .with_id(1)
                             .accepts_drops()
@@ -131,6 +132,6 @@ impl State {
             ),
         ]
         .spacing(16)
-        .into()
+        .boxed()
     }
 }

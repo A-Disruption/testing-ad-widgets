@@ -28,6 +28,7 @@ pub mod toggles;
 pub mod tree;
 pub mod values;
 
+use iced::Widget;
 use iced::{Element, Task};
 
 /// One entry in the sidebar.
@@ -243,23 +244,23 @@ impl State {
 
     pub fn view(&self, page: Page) -> Element<'_, Message> {
         match page {
-            Page::Menu => self.menu.view().map(Message::Menu),
-            Page::Tree => self.tree.view().map(Message::Tree),
-            Page::Collapsible => self.collapsible.view().map(Message::Collapsible),
-            Page::Popover => self.popover.view().map(Message::Popover),
-            Page::Layers => self.layers.view().map(Message::Layers),
-            Page::Toast => self.toast.view().map(Message::Toast),
-            Page::DatePicker => self.date_picker.view().map(Message::DatePicker),
-            Page::ColorPicker => self.color_picker.view().map(Message::ColorPicker),
-            Page::Table => self.table.view().map(Message::Table),
-            Page::Buttons => self.buttons.view().map(Message::Buttons),
+            Page::Menu => self.menu.view().map(Message::Menu).boxed(),
+            Page::Tree => self.tree.view().map(Message::Tree).boxed(),
+            Page::Collapsible => self.collapsible.view().map(Message::Collapsible).boxed(),
+            Page::Popover => self.popover.view().map(Message::Popover).boxed(),
+            Page::Layers => self.layers.view().map(Message::Layers).boxed(),
+            Page::Toast => self.toast.view().map(Message::Toast).boxed(),
+            Page::DatePicker => self.date_picker.view().map(Message::DatePicker).boxed(),
+            Page::ColorPicker => self.color_picker.view().map(Message::ColorPicker).boxed(),
+            Page::Table => self.table.view().map(Message::Table).boxed(),
+            Page::Buttons => self.buttons.view().map(Message::Buttons).boxed(),
             Page::Text => text::view(),
-            Page::TextInput => self.text_input.view().map(Message::TextInput),
-            Page::Toggles => self.toggles.view().map(Message::Toggles),
-            Page::Values => self.values.view().map(Message::Values),
-            Page::Pickers => self.pickers.view().map(Message::Pickers),
-            Page::Containers => self.containers.view().map(Message::Containers),
-            Page::PaneGrid => self.pane_grid.view().map(Message::PaneGrid),
+            Page::TextInput => self.text_input.view().map(Message::TextInput).boxed(),
+            Page::Toggles => self.toggles.view().map(Message::Toggles).boxed(),
+            Page::Values => self.values.view().map(Message::Values).boxed(),
+            Page::Pickers => self.pickers.view().map(Message::Pickers).boxed(),
+            Page::Containers => self.containers.view().map(Message::Containers).boxed(),
+            Page::PaneGrid => self.pane_grid.view().map(Message::PaneGrid).boxed(),
             Page::Media => media::view(),
         }
     }

@@ -1,5 +1,6 @@
 //! `iced::widget::text` — the one widget every other page is built out of.
 
+use iced::Widget;
 use iced::widget::{column, rich_text, span, text};
 use iced::{Center, Element, Fill, Font, Right};
 
@@ -80,7 +81,7 @@ pub fn view() -> Element<'static, Message> {
         ),
     ]
     .spacing(16)
-    .into()
+    .boxed()
 }
 
 /// The spans need a `Link` type, and nothing here is a link — so it is `()`,
@@ -99,7 +100,7 @@ fn rich_paragraph() -> Element<'static, Message> {
         ),
     ];
 
-    rich_text(spans).into()
+    rich_text(spans).boxed()
 }
 
 fn weight(weight: iced::font::Weight) -> Font {
@@ -123,6 +124,7 @@ fn role(
     text(label)
         .style(move |theme: &iced::Theme| text::Style {
             color: Some(pick(&scheme_for(theme))),
+            selection: None,
         })
-        .into()
+        .boxed()
 }

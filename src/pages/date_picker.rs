@@ -5,6 +5,7 @@
 //! the tree on every frame — hence the anchors appended at the bottom of
 //! [`State::view`].
 
+use iced::Widget;
 use iced::widget::{button, column, text, toggler};
 use iced::{Element, Task};
 
@@ -103,23 +104,23 @@ impl State {
                 .show_time()
                 .on_change(Message::SingleChanged)
                 .on_close(|| Message::CloseSingle)
-                .into()
+                .boxed()
         } else {
             date_picker(self.single_open, self.single.clone())
                 .on_change(Message::SingleChanged)
                 .on_close(|| Message::CloseSingle)
-                .into()
+                .boxed()
         };
 
         let range_anchor: Element<'_, Message> =
             date_picker(self.range_open, self.range.clone())
                 .on_change(Message::RangeChanged)
                 .on_close(|| Message::CloseRange)
-                .into();
+                .boxed();
 
         column![single, range, single_anchor, range_anchor]
             .spacing(16)
-            .into()
+            .boxed()
     }
 }
 
