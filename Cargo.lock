@@ -3624,7 +3624,7 @@ dependencies = [
 [[package]]
 name = "widgets"
 version = "0.1.0"
-source = "git+https://github.com/A-Disruption/widgets#e2673988cc435a5c4907cf9fc22ffc687897a4ab"
+source = "git+https://github.com/A-Disruption/widgets#32eb7ec1ee5a0d598ff4c93070fbf0ea5405b48a"
 dependencies = [
  "chrono",
  "chrono-tz",

@@ -28,7 +28,10 @@ pub fn material(theme: &Theme) -> Style {
         // The chevron is a control, the connector lines are structure — the
         // first should read, the second should recede.
         arrow_color: s.on_surface_variant,
-        line_color: s.outline_variant,
+        // Guides are translucent `on_surface_variant`, so they still show where
+        // they cross a selected row; the focused branch's guide is the full role.
+        line_color: with_alpha(s.on_surface_variant, 0.35),
+        active_line_color: s.on_surface_variant,
 
         // Accept and deny have to be distinguishable at a glance mid-drag, so
         // they use the two roles M3 reserves for exactly that judgement.
